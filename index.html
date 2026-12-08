@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#160e20">
 <meta name="description" content="Um gatinho de capuz que toca bongô e guarda um convite pra você.">
-<title>bongo da Miyuki <3 🐾</title>
+<title>bongo do amor 🐾</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -510,6 +510,141 @@ kbd{
 }
 .modal-close:hover{ background:rgba(60,35,80,.9); transform:rotate(90deg); }
 .modal-close:active{ transform:scale(.92); }
+
+/* ===== suspense do desbloqueio ===== */
+.unlock{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .38s ease, visibility .38s;
+}
+.unlock.show{ opacity:1; visibility:visible; }
+.unlock.leaving{ opacity:0; visibility:hidden; pointer-events:none; }
+.unlock-backdrop{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgba(255,143,199,.18), transparent 70%),
+    radial-gradient(90% 80% at 50% 50%, rgba(28,15,42,.9), rgba(8,4,14,.97));
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+}
+.unlock-backdrop::after{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  background:conic-gradient(from 0deg, transparent 0 78%, rgba(255,143,199,.09) 88%, transparent 100%);
+  animation:unlockSweep 5s linear infinite;
+}
+@keyframes unlockSweep{ to{ transform:rotate(360deg); } }
+.unlock-card{
+  position:relative;
+  width:min(92vw, 460px);
+  padding:clamp(26px,6vw,40px) clamp(20px,5vw,36px) clamp(22px,5vw,32px);
+  text-align:center;
+  border:2px solid rgba(255,143,199,.6);
+  border-radius:24px 28px 22px 26px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,143,199,.24), transparent 62%),
+    linear-gradient(180deg, #3a2147, #1c1130);
+  box-shadow:0 30px 90px rgba(0,0,0,.65), 0 0 0 5px rgba(255,143,199,.08);
+  opacity:0;
+  transform:scale(.6) rotate(-5deg);
+}
+.unlock.show .unlock-card{
+  animation:unlockIn .8s cubic-bezier(.16,1.05,.3,1) both, unlockPulse 1.8s .85s ease-in-out infinite;
+}
+@keyframes unlockIn{
+  0%{ opacity:0; transform:scale(.55) rotate(-10deg); filter:blur(10px); }
+  55%{ opacity:1; filter:blur(0); }
+  100%{ opacity:1; transform:scale(1) rotate(-1deg); filter:blur(0); }
+}
+@keyframes unlockPulse{
+  0%,100%{ box-shadow:0 30px 90px rgba(0,0,0,.65), 0 0 0 5px rgba(255,143,199,.08); }
+  50%{ box-shadow:0 30px 100px rgba(0,0,0,.7), 0 0 0 10px rgba(255,143,199,.14); }
+}
+.unlock-sparks{
+  display:block;
+  color:var(--pink);
+  font-size:18px;
+  letter-spacing:12px;
+  text-indent:12px;
+  animation:unlockTwinkle 1.05s .5s ease-in-out infinite alternate;
+}
+@keyframes unlockTwinkle{
+  from{ opacity:.45; transform:scale(.92); }
+  to{ opacity:1; transform:scale(1.05); }
+}
+.unlock-kicker{
+  margin:14px 0 4px;
+  font-family:var(--font-body);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(255,190,220,.72);
+}
+.unlock-title{
+  margin:0;
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:clamp(26px,7vw,42px);
+  line-height:1.05;
+  color:#fff4fb;
+  text-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+.unlock-title em{
+  display:inline-block;
+  margin-top:9px;
+  font-style:normal;
+  background:linear-gradient(100deg, #ff8fc7 0%, #ffe3f1 42%, #ff8fc7 62%, #ffc2e0 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:unlockShine 1.9s .55s ease both;
+}
+@keyframes unlockShine{
+  from{ background-position:130% 0; }
+  to{ background-position:-30% 0; }
+}
+.unlock-bar{
+  width:min(78%, 280px);
+  height:8px;
+  margin:22px auto 12px;
+  border:2px solid rgba(255,143,199,.4);
+  border-radius:999px;
+  background:rgba(0,0,0,.3);
+  overflow:hidden;
+}
+.unlock-bar i{
+  display:block;
+  width:0;
+  height:100%;
+  background:repeating-linear-gradient(45deg, #ff8fc7 0 7px, #ffc2e0 7px 14px);
+  animation:unlockBar 2.15s cubic-bezier(.35,.8,.35,1) .15s forwards;
+}
+@keyframes unlockBar{ to{ width:100%; } }
+.unlock-sub{
+  margin:0;
+  font-family:var(--font-hand);
+  font-size:clamp(18px,3.6vw,23px);
+  color:rgba(255,235,246,.78);
+}
+.unlock-skip{
+  margin:13px 0 0;
+  font-family:var(--font-body);
+  font-size:10px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:rgba(255,190,220,.52);
+  animation:unlockBlink 1.15s 1s ease-in-out infinite;
+}
+@keyframes unlockBlink{ 50%{ opacity:.3; } }
 
 /* ===== cartinha ===== */
 .letter{
@@ -1199,6 +1334,54 @@ kbd + kbd{ transform:rotate(2deg); }
 .letter-save.saved{ background:linear-gradient(180deg, #e3d2ff, #c9a7ff); color:#2f2140; }
 .letter-hint{ color:rgba(80,50,65,.5); }
 
+/* respostas do convite */
+.letter-actions{
+  display:flex;
+  align-items:stretch;
+  gap:10px;
+  margin-top:clamp(16px,3vw,22px);
+}
+.letter-actions .letter-save{
+  flex:1 1 auto;
+  width:auto;
+  margin-top:0;
+}
+.refuse-slot{
+  position:relative;
+  display:block;
+  flex:0 0 33%;
+  min-height:48px;
+}
+.refuse-slot[hidden]{ display:none !important; }
+.letter-refuse{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:48px;
+  padding:11px 12px;
+  border:2px dashed rgba(80,45,70,.55);
+  border-radius:999px;
+  background:linear-gradient(180deg, #f8efe1, #eeddc9);
+  color:#5a3a50;
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.1;
+  cursor:pointer;
+  box-shadow:2px 3px 0 rgba(12,6,20,.3);
+  touch-action:manipulation;
+  transition:left .3s cubic-bezier(.2,.9,.2,1), top .3s cubic-bezier(.2,.9,.2,1), transform .28s ease, box-shadow .2s, background .2s;
+}
+.letter-refuse:hover{ background:linear-gradient(180deg, #fffaf0, #f3e6d5); box-shadow:3px 4px 0 rgba(12,6,20,.32); }
+.letter-refuse:focus-visible{ outline:3px solid var(--pink); outline-offset:3px; }
+.letter-refuse.dodging{
+  position:fixed;
+  z-index:90;
+  margin:0;
+  box-shadow:4px 6px 0 rgba(12,6,20,.38), 0 12px 30px rgba(0,0,0,.35);
+  will-change:left, top, transform;
+}
+
 /* botão fechar */
 .modal-close{
   border:2px solid var(--ink);
@@ -1258,6 +1441,16 @@ kbd + kbd{ transform:rotate(2deg); }
   .letter-btn .txt{ display:none; }
   .letter-btn{ width:42px; padding:0; justify-content:center; }
   .hud-actions{ gap:6px; }
+}
+@media (max-width:520px){
+  .letter-actions{ flex-direction:column; }
+  .refuse-slot{ flex:0 0 auto; width:100%; }
+}
+@media (max-height:560px){
+  .unlock-card{ padding:20px 22px; }
+  .unlock-sparks, .unlock-skip{ display:none; }
+  .unlock-bar{ margin:14px auto 8px; }
+  .unlock-title{ font-size:clamp(24px,6vw,34px); }
 }
 @media (max-width:360px){
   .brand-text{ font-size:13px; }
@@ -1540,6 +1733,19 @@ kbd + kbd{ transform:rotate(2deg); }
   </footer>
 </div>
 
+<!-- ===== tela de suspense: convite desbloqueado ===== -->
+<div class="unlock" id="unlockOverlay" aria-hidden="true">
+  <div class="unlock-backdrop" aria-hidden="true"></div>
+  <div class="unlock-card" role="status" aria-live="assertive">
+    <span class="unlock-sparks" aria-hidden="true">✦ ✧ ✦</span>
+    <p class="unlock-kicker" id="unlockKicker">100 batidas</p>
+    <h2 class="unlock-title">você desbloqueou<br><em>o convite secreto!</em></h2>
+    <div class="unlock-bar" aria-hidden="true"><i></i></div>
+    <p class="unlock-sub">abrindo o envelope… 💌</p>
+    <p class="unlock-skip">toque para abrir</p>
+  </div>
+</div>
+
 <!-- ===== modal: cartinha ===== -->
 <div class="modal" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
   <div class="backdrop" data-close="letter"></div>
@@ -1557,7 +1763,7 @@ kbd + kbd{ transform:rotate(2deg); }
 
       <section class="invite" id="invite" aria-label="Detalhes do convite">
         <div class="invite-head">
-          <span class="invite-tag">Oi bb, meu dengo, mi vida, quer me ver? PQ eu quero </span>
+          <span class="invite-tag">fica combinado</span>
           <span class="invite-stamp" aria-hidden="true">aceito!</span>
           <span class="invite-heart" aria-hidden="true">♥</span>
         </div>
@@ -1601,7 +1807,12 @@ kbd + kbd{ transform:rotate(2deg); }
     </div>
 
     <div class="letter-foot">
-      <button class="letter-save" id="btnSave">aceitar o convite ♥</button>
+      <div class="letter-actions" role="group" aria-label="Responder ao convite">
+        <button class="letter-save" id="btnSave">aceitar o convite ♥</button>
+        <span class="refuse-slot" id="refuseSlot">
+          <button class="letter-refuse" id="btnRefuse" type="button" aria-label="Recusar o convite (boa sorte)">recusar</button>
+        </span>
+      </div>
       <p class="letter-hint" id="letterHint">toque no texto pra ver tudo de uma vez</p>
     </div>
   </article>
@@ -1641,7 +1852,7 @@ window.CONFIG = {
   // Use {nome}, {apelido} e {seuNome} para serem trocados automaticamente.
   // Cada item do array é um parágrafo do recadinho.
   recado: [
-    "Já que não sei fazer arte manual, vai essa afrodite pintada de índio <3",
+    "Bongo bongo cat - n sei arte a mão, vai isso aqui <3",
     "Convite — aceitas um vinho, uma encheção de saco e siricutico em vc?.",
   ],
 
@@ -1655,7 +1866,7 @@ window.CONFIG = {
   },
 
   // O botão do convite é uma recompensa: só aparece depois de tantas batidas.
-  conviteBatidas: 67,
+  conviteBatidas: 100,
 
   assinatura: "com carinho, {seuNome}",
 
@@ -1667,7 +1878,7 @@ window.CONFIG = {
 
   /* ---------- o segredo 🤫 ---------- */
   // Digite o nome dela no teclado (só as letras) OU toque 7x no coração do rodapé.
-  segredo: "bó tomar um vinho e namorar de ladinho :( 🌙",
+  segredo: "entre todas as constelações, você é a minha favorita. 🌙",
 
   /* ---------- piadas de meio de caminho ---------- */
   marcos: [
@@ -1683,7 +1894,7 @@ window.CONFIG = {
 
   /* ---------- título da aba ---------- */
   titulo: "bongo da Miyuki 🐾",
-  marca: "bongo da Miyuki",   // nome no topo da tela
+  marca: "bongo cat",   // nome no topo da tela
 };
 
 </script>
@@ -1729,6 +1940,8 @@ window.CONFIG = {
   const letterScroll = $('.letter-scroll');
   const letterName = $('#letterName');
   const btnSave = $('#btnSave');
+  const btnRefuse = $('#btnRefuse');
+  const refuseSlot = $('#refuseSlot');
   const closeLetterBtn = $('#btnCloseLetter');
   const inviteEl = $('#invite');
   const inviteDate = $('#inviteDate');
@@ -1741,6 +1954,9 @@ window.CONFIG = {
   const secretText = $('#secretText');
   const btnSecretOk = $('#btnSecretOk');
   const closeSecretBtn = $('#btnCloseSecret');
+
+  const unlockOverlay = $('#unlockOverlay');
+  const unlockKicker = $('#unlockKicker');
 
   /* ---------- título e nomes ---------- */
   document.title = cfg.titulo || 'bongo do amor';
@@ -1927,7 +2143,7 @@ window.CONFIG = {
   /* =========================================================
      o convite é recompensa: só aparece depois de X batidas
      ========================================================= */
-  const inviteTarget = Math.max(1, Number(cfg.conviteBatidas) || 67);
+  const inviteTarget = Math.max(1, Number(cfg.conviteBatidas) || 100);
   const INVITE_KEY = 'bongo-convite';
   const HITS_KEY = 'bongo-batidas';
   let inviteUnlocked = false;
@@ -1946,10 +2162,11 @@ window.CONFIG = {
     try { localStorage.setItem(INVITE_KEY, '1'); } catch (e) { /* noop */ }
 
     if (fanfare) {
-      lockedUntil = performance.now() + 3200;
-      showCaption(`${inviteTarget} batidas... o convite apareceu 💌`, true, 3400);
+      lockedUntil = performance.now() + 3600;
+      showCaption('você desbloqueou o convite secreto! 💌', true, 3600);
       burstConfetti(46);
       playChime();
+      playUnlockSequence();
     }
   }
 
@@ -2250,9 +2467,150 @@ window.CONFIG = {
 
   function closeLetter() {
     stopTyping();
+    resetRefuse();
     letterModal.classList.remove('open');
     letterModal.setAttribute('aria-hidden', 'true');
     setTimeout(() => btnLetter.focus({ preventScroll: true }), 40);
+  }
+
+  /* =========================================================
+     suspense do convite desbloqueado
+     ========================================================= */
+  let unlockSequencePlaying = false;
+  let unlockTimer = null;
+
+  function playUnlockSequence() {
+    if (!unlockOverlay || unlockSequencePlaying) return;
+    unlockSequencePlaying = true;
+    if (unlockKicker) unlockKicker.textContent = `${inviteTarget} batidas...`;
+    unlockOverlay.classList.remove('leaving');
+    unlockOverlay.classList.add('show');
+    unlockOverlay.setAttribute('aria-hidden', 'false');
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(finishUnlockSequence, reduced ? 900 : 2800);
+  }
+
+  function finishUnlockSequence() {
+    if (!unlockSequencePlaying) return;
+    unlockSequencePlaying = false;
+    clearTimeout(unlockTimer);
+    if (!letterModal.classList.contains('open')) openLetter();
+    unlockOverlay.classList.add('leaving');
+    unlockOverlay.classList.remove('show');
+    unlockOverlay.setAttribute('aria-hidden', 'true');
+    setTimeout(() => unlockOverlay.classList.remove('leaving'), 500);
+  }
+
+  if (unlockOverlay) unlockOverlay.addEventListener('click', finishUnlockSequence);
+
+  /* =========================================================
+     botão "recusar" fujão (rage bait)
+     ========================================================= */
+  const refuseTaunts = [
+    'eita, o botão fugiu 😼',
+    'recusar? ele nem sabe onde fica',
+    'esse botão treina corrida',
+    'ele tem medo de você, não de mim',
+    'nem tenta, ele é mais rápido',
+    'o recusar tá fazendo cardio',
+    'clica no aceitar, ele tá parado 👀',
+    'boa sorte alcançando 😹',
+  ];
+  let refuseDodges = 0;
+  let refuseLockUntil = 0;
+
+  function resetRefuse() {
+    refuseDodges = 0;
+    refuseLockUntil = 0;
+    if (!btnRefuse) return;
+    btnRefuse.classList.remove('dodging');
+    btnRefuse.style.left = '';
+    btnRefuse.style.top = '';
+    btnRefuse.style.width = '';
+    btnRefuse.style.height = '';
+    btnRefuse.style.transform = '';
+    btnRefuse.textContent = 'recusar';
+    if (refuseSlot && btnRefuse.parentElement !== refuseSlot) {
+      refuseSlot.appendChild(btnRefuse);
+    }
+  }
+
+  function dodgeRefuse(ev) {
+    if (!btnRefuse || !letterModal.classList.contains('open')) return;
+    if (ev) {
+      if (ev.cancelable) ev.preventDefault();
+      ev.stopPropagation();
+    }
+
+    const now = performance.now();
+    if (now < refuseLockUntil) return;
+    refuseLockUntil = now + (reduced ? 420 : 240);
+
+    const rect = btnRefuse.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    if (!btnRefuse.classList.contains('dodging')) {
+      btnRefuse.style.width = `${rect.width}px`;
+      btnRefuse.style.height = `${rect.height}px`;
+      btnRefuse.style.left = `${rect.left}px`;
+      btnRefuse.style.top = `${rect.top}px`;
+      document.body.appendChild(btnRefuse);
+      btnRefuse.classList.add('dodging');
+      void btnRefuse.offsetWidth;
+    }
+
+    const w = rect.width;
+    const h = rect.height;
+    const m = 10;
+    const angle = Math.random() * 18 - 9;
+    const rad = Math.abs(angle) * Math.PI / 180;
+    const boxW = Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad));
+    const boxH = Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad));
+    const maxX = Math.max(m, window.innerWidth - boxW - m);
+    const maxY = Math.max(m, window.innerHeight - boxH - m);
+    let px = rect.left + w / 2;
+    let py = rect.top + h / 2;
+    if (ev && typeof ev.clientX === 'number' && (ev.clientX || ev.clientY)) {
+      px = ev.clientX;
+      py = ev.clientY;
+    }
+
+    let x = m;
+    let y = m;
+    const safeDistance = Math.min(240, Math.max(140, window.innerWidth * 0.3));
+    const saveRect = btnSave.getBoundingClientRect();
+    const closeRect = closeLetterBtn.getBoundingClientRect();
+    const keepOut = 14;
+    for (let i = 0; i < 40; i++) {
+      x = m + Math.random() * (maxX - m);
+      y = m + Math.random() * (maxY - m);
+      const coversAccept = x < saveRect.right + keepOut
+        && x + boxW > saveRect.left - keepOut
+        && y < saveRect.bottom + keepOut
+        && y + boxH > saveRect.top - keepOut;
+      const coversClose = x < closeRect.right + keepOut
+        && x + boxW > closeRect.left - keepOut
+        && y < closeRect.bottom + keepOut
+        && y + boxH > closeRect.top - keepOut;
+      if (!coversAccept && !coversClose && Math.hypot(x + boxW / 2 - px, y + boxH / 2 - py) > safeDistance) break;
+    }
+
+    btnRefuse.style.left = `${x}px`;
+    btnRefuse.style.top = `${y}px`;
+    btnRefuse.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+
+    refuseDodges += 1;
+    const labels = ['recusar', 'não', 'eita!', 'para!', 'nem tenta', 'foge!', 'aceita logo ♥', 'tô cansado'];
+    btnRefuse.textContent = refuseDodges >= 6
+      ? pick(['tô cansado', 'desiste 😹', 'aceita logo ♥'])
+      : labels[Math.min(refuseDodges, labels.length - 1)];
+    showCaption(pick(refuseTaunts), false, 1400);
+  }
+
+  if (btnRefuse) {
+    ['pointerenter', 'pointerdown', 'click', 'focus'].forEach((type) => {
+      btnRefuse.addEventListener(type, dodgeRefuse, type === 'pointerdown' ? { passive: false } : undefined);
+    });
   }
 
   /* foto opcional */
@@ -2274,6 +2632,8 @@ window.CONFIG = {
     btnSave.classList.add('saved');
     btnSave.textContent = 'convite aceito ♥';
     inviteEl.classList.add('accepted');
+    resetRefuse();
+    if (refuseSlot) refuseSlot.hidden = true;
     if (!silent) {
       burstConfetti(30);
       playChime();
