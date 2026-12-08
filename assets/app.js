@@ -39,6 +39,8 @@
   const letterScroll = $('.letter-scroll');
   const letterName = $('#letterName');
   const btnSave = $('#btnSave');
+  const btnRefuse = $('#btnRefuse');
+  const refuseSlot = $('#refuseSlot');
   const closeLetterBtn = $('#btnCloseLetter');
   const inviteEl = $('#invite');
   const inviteDate = $('#inviteDate');
@@ -51,6 +53,9 @@
   const secretText = $('#secretText');
   const btnSecretOk = $('#btnSecretOk');
   const closeSecretBtn = $('#btnCloseSecret');
+
+  const unlockOverlay = $('#unlockOverlay');
+  const unlockKicker = $('#unlockKicker');
 
   /* ---------- título e nomes ---------- */
   document.title = cfg.titulo || 'bongo do amor';
@@ -234,6 +239,46 @@
     playChime();
   }
 
+  /* =========================================================
+     o convite é recompensa: só aparece depois de X batidas
+     ========================================================= */
+  const inviteTarget = Math.max(1, Number(cfg.conviteBatidas) || 100);
+  const INVITE_KEY = 'bongo-convite';
+  const HITS_KEY = 'bongo-batidas';
+  let inviteUnlocked = false;
+
+  function unlockInvite(fanfare = true) {
+    if (inviteUnlocked) return;
+    inviteUnlocked = true;
+    btnLetter.hidden = false;
+    btnLetter.classList.add('revealed');
+    setTimeout(() => btnLetter.classList.remove('revealed'), 720);
+
+    let jaAceito = false;
+    try { jaAceito = localStorage.getItem('bongo-saved') === '1'; } catch (e) { /* noop */ }
+    if (!jaAceito) btnLetter.classList.add('glow');
+
+    try { localStorage.setItem(INVITE_KEY, '1'); } catch (e) { /* noop */ }
+
+    if (fanfare) {
+      lockedUntil = performance.now() + 3600;
+      showCaption('você desbloqueou o convite secreto! 💌', true, 3600);
+      burstConfetti(46);
+      playChime();
+      playUnlockSequence();
+    }
+  }
+
+  try {
+    if (localStorage.getItem(INVITE_KEY) === '1') {
+      unlockInvite(false);
+    } else {
+      const guardadas = parseInt(localStorage.getItem(HITS_KEY), 10);
+      if (guardadas > 0) hits = guardadas;
+      if (hits >= inviteTarget) unlockInvite(false);
+    }
+  } catch (e) { /* noop */ }
+
   function animate(el, frames, opts) {
     if (!el || reduced || typeof el.animate !== 'function') return;
     el.animate(frames, opts);
@@ -318,11 +363,14 @@
     if (!opts.demo) {
       hits += 1;
       if (hits === 1) app.classList.add('played');
-      if (hits >= 25) btnLetter.classList.add('glow');
-      if (now > lockedUntil) {
+      try { localStorage.setItem(HITS_KEY, String(hits)); } catch (e) { /* noop */ }
+
+      const unlockedNow = hits >= inviteTarget && !inviteUnlocked;
+      if (now > lockedUntil && !unlockedNow) {
         showCaption(`${hits} ${hits === 1 ? 'batida' : 'batidas'} 🐾`, false, 1300);
         checkMilestone(hits);
       }
+      if (unlockedNow) unlockInvite(true);
     }
   }
 
@@ -505,6 +553,7 @@
     letterModal.classList.add('open');
     letterModal.setAttribute('aria-hidden', 'false');
     letterScroll.scrollTop = 0;
+    btnLetter.classList.remove('glow');
     requestAnimationFrame(updateLetterScroll);
 
     startTyping(text);
@@ -517,9 +566,150 @@
 
   function closeLetter() {
     stopTyping();
+    resetRefuse();
     letterModal.classList.remove('open');
     letterModal.setAttribute('aria-hidden', 'true');
     setTimeout(() => btnLetter.focus({ preventScroll: true }), 40);
+  }
+
+  /* =========================================================
+     suspense do convite desbloqueado
+     ========================================================= */
+  let unlockSequencePlaying = false;
+  let unlockTimer = null;
+
+  function playUnlockSequence() {
+    if (!unlockOverlay || unlockSequencePlaying) return;
+    unlockSequencePlaying = true;
+    if (unlockKicker) unlockKicker.textContent = `${inviteTarget} batidas...`;
+    unlockOverlay.classList.remove('leaving');
+    unlockOverlay.classList.add('show');
+    unlockOverlay.setAttribute('aria-hidden', 'false');
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(finishUnlockSequence, reduced ? 900 : 2800);
+  }
+
+  function finishUnlockSequence() {
+    if (!unlockSequencePlaying) return;
+    unlockSequencePlaying = false;
+    clearTimeout(unlockTimer);
+    if (!letterModal.classList.contains('open')) openLetter();
+    unlockOverlay.classList.add('leaving');
+    unlockOverlay.classList.remove('show');
+    unlockOverlay.setAttribute('aria-hidden', 'true');
+    setTimeout(() => unlockOverlay.classList.remove('leaving'), 500);
+  }
+
+  if (unlockOverlay) unlockOverlay.addEventListener('click', finishUnlockSequence);
+
+  /* =========================================================
+     botão "recusar" fujão (rage bait)
+     ========================================================= */
+  const refuseTaunts = [
+    'eita, o botão fugiu 😼',
+    'recusar? ele nem sabe onde fica',
+    'esse botão treina corrida',
+    'ele tem medo de você, não de mim',
+    'nem tenta, ele é mais rápido',
+    'o recusar tá fazendo cardio',
+    'clica no aceitar, ele tá parado 👀',
+    'boa sorte alcançando 😹',
+  ];
+  let refuseDodges = 0;
+  let refuseLockUntil = 0;
+
+  function resetRefuse() {
+    refuseDodges = 0;
+    refuseLockUntil = 0;
+    if (!btnRefuse) return;
+    btnRefuse.classList.remove('dodging');
+    btnRefuse.style.left = '';
+    btnRefuse.style.top = '';
+    btnRefuse.style.width = '';
+    btnRefuse.style.height = '';
+    btnRefuse.style.transform = '';
+    btnRefuse.textContent = 'recusar';
+    if (refuseSlot && btnRefuse.parentElement !== refuseSlot) {
+      refuseSlot.appendChild(btnRefuse);
+    }
+  }
+
+  function dodgeRefuse(ev) {
+    if (!btnRefuse || !letterModal.classList.contains('open')) return;
+    if (ev) {
+      if (ev.cancelable) ev.preventDefault();
+      ev.stopPropagation();
+    }
+
+    const now = performance.now();
+    if (now < refuseLockUntil) return;
+    refuseLockUntil = now + (reduced ? 420 : 240);
+
+    const rect = btnRefuse.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    if (!btnRefuse.classList.contains('dodging')) {
+      btnRefuse.style.width = `${rect.width}px`;
+      btnRefuse.style.height = `${rect.height}px`;
+      btnRefuse.style.left = `${rect.left}px`;
+      btnRefuse.style.top = `${rect.top}px`;
+      document.body.appendChild(btnRefuse);
+      btnRefuse.classList.add('dodging');
+      void btnRefuse.offsetWidth;
+    }
+
+    const w = rect.width;
+    const h = rect.height;
+    const m = 10;
+    const angle = Math.random() * 18 - 9;
+    const rad = Math.abs(angle) * Math.PI / 180;
+    const boxW = Math.abs(w * Math.cos(rad)) + Math.abs(h * Math.sin(rad));
+    const boxH = Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad));
+    const maxX = Math.max(m, window.innerWidth - boxW - m);
+    const maxY = Math.max(m, window.innerHeight - boxH - m);
+    let px = rect.left + w / 2;
+    let py = rect.top + h / 2;
+    if (ev && typeof ev.clientX === 'number' && (ev.clientX || ev.clientY)) {
+      px = ev.clientX;
+      py = ev.clientY;
+    }
+
+    let x = m;
+    let y = m;
+    const safeDistance = Math.min(240, Math.max(140, window.innerWidth * 0.3));
+    const saveRect = btnSave.getBoundingClientRect();
+    const closeRect = closeLetterBtn.getBoundingClientRect();
+    const keepOut = 14;
+    for (let i = 0; i < 40; i++) {
+      x = m + Math.random() * (maxX - m);
+      y = m + Math.random() * (maxY - m);
+      const coversAccept = x < saveRect.right + keepOut
+        && x + boxW > saveRect.left - keepOut
+        && y < saveRect.bottom + keepOut
+        && y + boxH > saveRect.top - keepOut;
+      const coversClose = x < closeRect.right + keepOut
+        && x + boxW > closeRect.left - keepOut
+        && y < closeRect.bottom + keepOut
+        && y + boxH > closeRect.top - keepOut;
+      if (!coversAccept && !coversClose && Math.hypot(x + boxW / 2 - px, y + boxH / 2 - py) > safeDistance) break;
+    }
+
+    btnRefuse.style.left = `${x}px`;
+    btnRefuse.style.top = `${y}px`;
+    btnRefuse.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+
+    refuseDodges += 1;
+    const labels = ['recusar', 'não', 'eita!', 'para!', 'nem tenta', 'foge!', 'aceita logo ♥', 'tô cansado'];
+    btnRefuse.textContent = refuseDodges >= 6
+      ? pick(['tô cansado', 'desiste 😹', 'aceita logo ♥'])
+      : labels[Math.min(refuseDodges, labels.length - 1)];
+    showCaption(pick(refuseTaunts), false, 1400);
+  }
+
+  if (btnRefuse) {
+    ['pointerenter', 'pointerdown', 'click', 'focus'].forEach((type) => {
+      btnRefuse.addEventListener(type, dodgeRefuse, type === 'pointerdown' ? { passive: false } : undefined);
+    });
   }
 
   /* foto opcional */
@@ -541,6 +731,8 @@
     btnSave.classList.add('saved');
     btnSave.textContent = 'convite aceito ♥';
     inviteEl.classList.add('accepted');
+    resetRefuse();
+    if (refuseSlot) refuseSlot.hidden = true;
     if (!silent) {
       burstConfetti(30);
       playChime();
