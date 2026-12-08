@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#160e20">
+<meta name="description" content="Um gatinho de capuz que toca bongô e guarda um convite pra você.">
+<title>bongo do amor 🐾</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== céu ===== -->
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+    <div class="doodles">
+      <span class="doodle d1">♡</span>
+      <span class="doodle d2">✦</span>
+      <span class="doodle d3">✿</span>
+      <span class="doodle d4">✧</span>
+    </div>
+    <div class="ambient" id="ambient"></div>
+  </div>
+
+  <!-- ===== topo ===== -->
+  <header class="hud">
+    <div class="brand">
+      <span class="brand-paw" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <g fill="currentColor">
+            <ellipse cx="15" cy="15.5" rx="5.2" ry="6.6"/>
+            <ellipse cx="33" cy="15.5" rx="5.2" ry="6.6"/>
+            <ellipse cx="6.5" cy="25.5" rx="4.8" ry="6"/>
+            <ellipse cx="41.5" cy="25.5" rx="4.8" ry="6"/>
+            <path d="M24 21.5c6.6 0 11.5 5.6 11.5 10.4 0 3.8-3.8 5.6-11.5 5.6s-11.5-1.8-11.5-5.6c0-4.8 4.9-10.4 11.5-10.4z"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand-text">bongo do amor</span>
+      <span class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="hud-actions">
+      <button class="icon-btn" id="btnDemo" aria-label="Deixa o gatinho tocar sozinho" title="Deixa que eu toco">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 17.5V5l9-2v12.5"/>
+          <ellipse cx="6.4" cy="18" rx="2.6" ry="2.2" fill="currentColor" stroke="none"/>
+          <ellipse cx="15.4" cy="15.5" rx="2.6" ry="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnMute" aria-label="Desligar o som" title="Som">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4z" fill="currentColor" stroke="none"/>
+          <path class="wave" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/>
+          <path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+        </svg>
+      </button>
+      <button class="letter-btn" id="btnLetter" aria-label="Abrir o convite">
+        <svg class="ico-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
+          <path d="M3.2 6.6l8.8 7 8.8-7"/>
+        </svg>
+        <span class="txt">convite</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== palco ===== -->
+  <main class="stage">
+    <div class="scene-wrap" id="scene">
+      <div class="glow"></div>
+      <div class="particles" id="particles" aria-hidden="true"></div>
+
+      <svg id="catSvg" viewBox="112 26 416 436" role="img" aria-label="Uma gatinha de capuz com caveirinha tocando dois bongôs">
+        <defs>
+          <linearGradient id="gFur" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbf8"/>
+            <stop offset="1" stop-color="#f7e4ee"/>
+          </linearGradient>
+          <linearGradient id="gHood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f2b4e"/>
+            <stop offset="1" stop-color="#251a32"/>
+          </linearGradient>
+          <linearGradient id="gDrum" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#573050"/>
+            <stop offset="1" stop-color="#2b1830"/>
+          </linearGradient>
+          <radialGradient id="gFace" cx="45%" cy="32%" r="72%">
+            <stop offset="0" stop-color="#fffdfd"/>
+            <stop offset="1" stop-color="#ffe9f3"/>
+          </radialGradient>
+          <symbol id="skull" viewBox="0 0 100 100">
+            <path d="M50 9C29 9 15 24 15 43c0 11 6 20 14 25v14c0 3 2 5 5 5h32c3 0 5-2 5-5V68c8-5 14-14 14-25C85 24 71 9 50 9Z" fill="currentColor"/>
+            <ellipse cx="37" cy="44" rx="9" ry="12" fill="#2a1c33"/>
+            <ellipse cx="63" cy="44" rx="9" ry="12" fill="#2a1c33"/>
+            <path d="M50 57l-6 9h12z" fill="#2a1c33"/>
+            <path d="M39 74v11M50 74v13M61 74v11" stroke="#2a1c33" stroke-width="4.5" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+
+        <ellipse cx="320" cy="430" rx="205" ry="30" fill="#0c0614" opacity=".5"/>
+
+        <g id="cat">
+          <!-- rabo com pontinha de coração -->
+          <g id="tail">
+            <path d="M392 350 C 474 374, 520 330, 506 262" fill="none" stroke="#241830" stroke-width="32" stroke-linecap="round"/>
+            <path d="M392 350 C 474 374, 520 330, 506 262" fill="none" stroke="url(#gFur)" stroke-width="21" stroke-linecap="round"/>
+            <path d="M506 276 c-9-9-17-14-17-22 a8 8 0 0 1 17-3 a8 8 0 0 1 17 3 c0 8-8 13-17 22z" fill="#ff8fc7" stroke="#241830" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+
+          <!-- corpo -->
+          <ellipse cx="320" cy="312" rx="93" ry="84" fill="url(#gFur)" stroke="#241830" stroke-width="6"/>
+
+          <!-- cabeça -->
+          <g id="head">
+            <!-- pontas do capuz -->
+            <path d="M262 106 C242 80 232 50 238 24 C258 36 282 66 296 100 Z" fill="url(#gHood)" stroke="#241830" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M378 106 C398 80 408 50 402 24 C382 36 358 66 344 100 Z" fill="url(#gHood)" stroke="#241830" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M263 94 C250 74 244 50 247 38 C259 52 274 74 285 92 Z" fill="#ff8fc7" opacity=".8"/>
+            <path d="M377 94 C390 74 396 50 393 38 C381 52 366 74 355 92 Z" fill="#ff8fc7" opacity=".8"/>
+            <circle cx="238" cy="26" r="9" fill="#ff8fc7" stroke="#241830" stroke-width="4"/>
+            <circle cx="402" cy="26" r="9" fill="#ff8fc7" stroke="#241830" stroke-width="4"/>
+
+            <!-- capuz -->
+            <path d="M222 204 C222 112 266 66 320 66 C374 66 418 112 418 204 C418 224 414 236 408 244 L232 244 C226 236 222 224 222 204 Z" fill="url(#gHood)" stroke="#241830" stroke-width="6" stroke-linejoin="round"/>
+
+            <!-- rosto -->
+            <ellipse cx="320" cy="202" rx="78" ry="74" fill="url(#gFace)" stroke="#241830" stroke-width="5"/>
+
+            <!-- caveirinha no capuz -->
+            <use href="#skull" x="301" y="80" width="38" height="38" color="#ff8fc7" transform="rotate(-4 320 99)"/>
+
+            <g id="face">
+              <ellipse cx="262" cy="222" rx="18" ry="9" fill="#ff8fc7" opacity=".5"/>
+              <ellipse cx="378" cy="222" rx="18" ry="9" fill="#ff8fc7" opacity=".5"/>
+
+              <g id="eyes">
+                <ellipse cx="290" cy="200" rx="10" ry="13" fill="#241830"/>
+                <ellipse cx="350" cy="200" rx="10" ry="13" fill="#241830"/>
+                <circle cx="293.5" cy="195" r="3.6" fill="#fff"/>
+                <circle cx="353.5" cy="195" r="3.6" fill="#fff"/>
+              </g>
+
+              <path d="M313 218 Q320 213 327 218 Q324 227 320 229 Q316 227 313 218 Z" fill="#ff8fc7" stroke="#241830" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M320 229 q-7 10 -15 5 M320 229 q7 10 15 5" fill="none" stroke="#241830" stroke-width="4" stroke-linecap="round"/>
+              <path d="M313 232 l4 8 l4 -7 z" fill="#fffdfd" stroke="#241830" stroke-width="2.5" stroke-linejoin="round"/>
+
+              <g stroke="#ff8fc7" stroke-width="3.5" stroke-linecap="round" opacity=".6">
+                <path d="M254 216 q-22 -4 -40 -10"/>
+                <path d="M254 227 q-24 2 -42 4"/>
+                <path d="M386 216 q22 -4 40 -10"/>
+                <path d="M386 227 q24 2 42 4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- gola de bobo -->
+          <g id="collar">
+            <path d="M246 272 Q320 300 394 272 L392 288 Q320 317 248 288 Z" fill="url(#gHood)" stroke="#241830" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M253 284 Q320 311 387 284" fill="none" stroke="#ff8fc7" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" opacity=".85"/>
+            <path d="M320 307 c-6-5-11-8-11-13 a5.5 5.5 0 0 1 11-2 a5.5 5.5 0 0 1 11 2 c0 5-5 8-11 13z" fill="#ff8fc7" stroke="#241830" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- bongôs -->
+        <g id="drumL" class="drum">
+          <path d="M128 352 L128 392 A 72 26 0 0 0 272 392 L272 352 Z" fill="url(#gDrum)" stroke="#241830" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M141 360 q-4 21 2 37" fill="none" stroke="#ff8fc7" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+          <use href="#skull" x="184" y="368" width="32" height="32" color="#ff8fc7" opacity=".95"/>
+          <ellipse cx="200" cy="352" rx="72" ry="26" fill="url(#gFace)" stroke="#241830" stroke-width="6"/>
+          <ellipse cx="200" cy="352" rx="55" ry="17" fill="none" stroke="#ff8fc7" stroke-width="2.5" opacity=".55"/>
+          <text x="200" y="360" text-anchor="middle" font-family="Kalam, 'Segoe Print', cursive" font-size="15" font-weight="700" fill="#3a2040" opacity=".5" transform="rotate(-4 200 352)">toca!</text>
+          <ellipse id="ringL" class="ring" cx="200" cy="352" rx="52" ry="17" fill="none" stroke="#ffd166" stroke-width="5"/>
+        </g>
+        <g id="drumR" class="drum">
+          <path d="M368 352 L368 392 A 72 26 0 0 0 512 392 L512 352 Z" fill="url(#gDrum)" stroke="#241830" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M481 360 q4 21 -2 37" fill="none" stroke="#ff8fc7" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+          <use href="#skull" x="424" y="368" width="32" height="32" color="#ff8fc7" opacity=".95"/>
+          <ellipse cx="440" cy="352" rx="72" ry="26" fill="url(#gFace)" stroke="#241830" stroke-width="6"/>
+          <ellipse cx="440" cy="352" rx="55" ry="17" fill="none" stroke="#ff8fc7" stroke-width="2.5" opacity=".55"/>
+          <text x="440" y="360" text-anchor="middle" font-family="Kalam, 'Segoe Print', cursive" font-size="15" font-weight="700" fill="#3a2040" opacity=".5" transform="rotate(4 440 352)">toca!</text>
+          <ellipse id="ringR" class="ring" cx="440" cy="352" rx="52" ry="17" fill="none" stroke="#ffd166" stroke-width="5"/>
+        </g>
+
+        <!-- patinhas -->
+        <g id="armL" class="arm">
+          <ellipse cx="200" cy="310" rx="35" ry="27" fill="url(#gFur)" stroke="#241830" stroke-width="6"/>
+          <g fill="#ff8fc7" opacity=".95">
+            <ellipse cx="188" cy="301" rx="5" ry="6.5"/>
+            <ellipse cx="200" cy="298" rx="5" ry="6.5"/>
+            <ellipse cx="212" cy="301" rx="5" ry="6.5"/>
+            <ellipse cx="200" cy="313" rx="10" ry="8"/>
+          </g>
+        </g>
+        <g id="armR" class="arm">
+          <ellipse cx="440" cy="310" rx="35" ry="27" fill="url(#gFur)" stroke="#241830" stroke-width="6"/>
+          <g fill="#ff8fc7" opacity=".95">
+            <ellipse cx="428" cy="301" rx="5" ry="6.5"/>
+            <ellipse cx="440" cy="298" rx="5" ry="6.5"/>
+            <ellipse cx="452" cy="301" rx="5" ry="6.5"/>
+            <ellipse cx="440" cy="313" rx="10" ry="8"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <p class="caption" id="caption" aria-live="polite"></p>
+
+      <div class="hint">
+        <kbd>A</kbd> e <kbd>L</kbd> no teclado · ou toque nos bongôs
+      </div>
+
+      <div class="pads">
+        <button class="pad" data-side="left" aria-label="Tocar o bongô esquerdo">
+          <span class="pad-glow"></span>
+          <svg class="pad-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="currentColor">
+              <ellipse cx="15" cy="15.5" rx="5.2" ry="6.6"/>
+              <ellipse cx="33" cy="15.5" rx="5.2" ry="6.6"/>
+              <ellipse cx="6.5" cy="25.5" rx="4.8" ry="6"/>
+              <ellipse cx="41.5" cy="25.5" rx="4.8" ry="6"/>
+              <path d="M24 21.5c6.6 0 11.5 5.6 11.5 10.4 0 3.8-3.8 5.6-11.5 5.6s-11.5-1.8-11.5-5.6c0-4.8 4.9-10.4 11.5-10.4z"/>
+            </g>
+          </svg>
+          <span class="pad-label">esquerda</span>
+          <span class="pad-key">A</span>
+        </button>
+        <button class="pad" data-side="right" aria-label="Tocar o bongô direito">
+          <span class="pad-glow"></span>
+          <svg class="pad-icon flip" viewBox="0 0 48 48" aria-hidden="true">
+            <g fill="currentColor">
+              <ellipse cx="15" cy="15.5" rx="5.2" ry="6.6"/>
+              <ellipse cx="33" cy="15.5" rx="5.2" ry="6.6"/>
+              <ellipse cx="6.5" cy="25.5" rx="4.8" ry="6"/>
+              <ellipse cx="41.5" cy="25.5" rx="4.8" ry="6"/>
+              <path d="M24 21.5c6.6 0 11.5 5.6 11.5 10.4 0 3.8-3.8 5.6-11.5 5.6s-11.5-1.8-11.5-5.6c0-4.8 4.9-10.4 11.5-10.4z"/>
+            </g>
+          </svg>
+          <span class="pad-label">direita</span>
+          <span class="pad-key">L</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    feito com <button class="heart-secret" id="heartSecret" aria-label="Um segredinho">♥</button> pra <span id="nomeRodape">você</span>
+  </footer>
+</div>
+
+<!-- ===== modal: cartinha ===== -->
+<div class="modal" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <div class="backdrop" data-close="letter"></div>
+  <button class="modal-close" id="btnCloseLetter" aria-label="Fechar o convite">✕</button>
+
+  <article class="letter">
+    <div class="letter-tape" aria-hidden="true"></div>
+    <div class="letter-scroll">
+      <div class="letter-stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><use href="#skull"/></svg>
+      </div>
+
+      <p class="letter-eyebrow">um convite pra você</p>
+      <h2 class="letter-title" id="letterTitle">Oi, <span id="letterName">você</span> <span class="title-heart">♥</span></h2>
+
+      <section class="invite" id="invite" aria-label="Detalhes do convite">
+        <div class="invite-head">
+          <span class="invite-tag">fica combinado</span>
+          <span class="invite-stamp" aria-hidden="true">aceito!</span>
+          <span class="invite-heart" aria-hidden="true">♥</span>
+        </div>
+
+        <div class="invite-main">
+          <div class="invite-when">
+            <span class="invite-date" id="inviteDate">12/12</span>
+            <span class="invite-sub">
+              <span id="inviteMonth">dezembro</span> · <span id="inviteTime">19h00</span>
+            </span>
+          </div>
+
+          <div class="invite-where">
+            <span class="invite-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21.5s6.5-6.1 6.5-11a6.5 6.5 0 1 0-13 0c0 4.9 6.5 11 6.5 11z"/>
+                <circle cx="12" cy="10.2" r="2.4"/>
+              </svg>
+              onde
+            </span>
+            <span class="invite-place" id="invitePlace">em frente ao asilo</span>
+          </div>
+        </div>
+
+        <div class="invite-divider" aria-hidden="true"></div>
+
+        <p class="invite-note" id="inviteNote">traz só você. o resto a gente inventa. ♥</p>
+      </section>
+
+      <figure class="polaroid" id="polaroid" hidden>
+        <img id="polaroidImg" alt="">
+        <figcaption id="polaroidCap"></figcaption>
+      </figure>
+
+      <div class="letter-body" id="letterBody">
+        <p class="letter-text is-ghost" id="letterGhost" aria-hidden="true"></p>
+        <p class="letter-text" id="letterText"></p>
+      </div>
+
+      <p class="letter-sign" id="letterSign"></p>
+    </div>
+
+    <div class="letter-foot">
+      <button class="letter-save" id="btnSave">aceitar o convite ♥</button>
+      <p class="letter-hint" id="letterHint">toque no texto pra ver tudo de uma vez</p>
+    </div>
+  </article>
+</div>
+
+<!-- ===== modal: segredo ===== -->
+<div class="modal" id="secretModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+  <div class="backdrop" data-close="secret"></div>
+  <button class="modal-close" id="btnCloseSecret" aria-label="Fechar o segredo">✕</button>
+
+  <article class="secret">
+    <div class="secret-stars" aria-hidden="true">✦ ✧ ✦</div>
+    <p class="secret-eyebrow">você encontrou o segredo 🤫</p>
+    <h2 class="secret-title" id="secretTitle">só pra você</h2>
+    <p class="secret-text" id="secretText"></p>
+    <button class="secret-close" id="btnSecretOk">guardei pra mim ♥</button>
+  </article>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div id="confetti" aria-hidden="true"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
