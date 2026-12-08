@@ -218,6 +218,18 @@ button{ font-family:inherit; color:inherit; }
   transition:transform .15s, box-shadow .2s, filter .2s;
   position:relative;
 }
+.letter-btn[hidden]{ display:none !important; }
+.letter-btn.revealed{
+  animation:letterPop .62s cubic-bezier(.2,.9,.3,1.35) both;
+}
+@keyframes letterPop{
+  0%{ transform:scale(.35) rotate(-10deg); opacity:0; }
+  60%{ transform:scale(1.1) rotate(2deg); opacity:1; }
+  100%{ transform:scale(1) rotate(0deg); opacity:1; }
+}
+@media (prefers-reduced-motion: reduce){
+  .letter-btn.revealed{ animation:none; }
+}
 .letter-btn .icon{ font-size:1.05em; }
 .letter-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 30px rgba(255,120,150,.4); }
 .letter-btn:active{ transform:translateY(1px) scale(.98); }
@@ -1334,7 +1346,7 @@ kbd + kbd{ transform:rotate(2deg); }
           <path class="mute-x" d="M16 9.5l5 5M21 9.5l-5 5"/>
         </svg>
       </button>
-      <button class="letter-btn" id="btnLetter" aria-label="Abrir o convite">
+      <button class="letter-btn" id="btnLetter" aria-label="Abrir o convite" hidden>
         <svg class="ico-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/>
           <path d="M3.2 6.6l8.8 7 8.8-7"/>
@@ -1545,7 +1557,7 @@ kbd + kbd{ transform:rotate(2deg); }
 
       <section class="invite" id="invite" aria-label="Detalhes do convite">
         <div class="invite-head">
-          <span class="invite-tag">oi meu anjo, quer me ver? pq eu quero</span>
+          <span class="invite-tag">fica combinado</span>
           <span class="invite-stamp" aria-hidden="true">aceito!</span>
           <span class="invite-heart" aria-hidden="true">♥</span>
         </div>
@@ -1572,7 +1584,7 @@ kbd + kbd{ transform:rotate(2deg); }
 
         <div class="invite-divider" aria-hidden="true"></div>
 
-        <p class="invite-note" id="inviteNote">festa pra dois, só eu e você pq n quero dividir o bolo</p>
+        <p class="invite-note" id="inviteNote">traz só você. o resto a gente inventa. ♥</p>
       </section>
 
       <figure class="polaroid" id="polaroid" hidden>
@@ -1641,6 +1653,9 @@ window.CONFIG = {
     local: "em frente ao asilo",
     nota: "Miau, mingau",
   },
+
+  // O botão do convite é uma recompensa: só aparece depois de tantas batidas.
+  conviteBatidas: 67,
 
   assinatura: "com carinho, {seuNome}",
 
@@ -1909,6 +1924,45 @@ window.CONFIG = {
     playChime();
   }
 
+  /* =========================================================
+     o convite é recompensa: só aparece depois de X batidas
+     ========================================================= */
+  const inviteTarget = Math.max(1, Number(cfg.conviteBatidas) || 67);
+  const INVITE_KEY = 'bongo-convite';
+  const HITS_KEY = 'bongo-batidas';
+  let inviteUnlocked = false;
+
+  function unlockInvite(fanfare = true) {
+    if (inviteUnlocked) return;
+    inviteUnlocked = true;
+    btnLetter.hidden = false;
+    btnLetter.classList.add('revealed');
+    setTimeout(() => btnLetter.classList.remove('revealed'), 720);
+
+    let jaAceito = false;
+    try { jaAceito = localStorage.getItem('bongo-saved') === '1'; } catch (e) { /* noop */ }
+    if (!jaAceito) btnLetter.classList.add('glow');
+
+    try { localStorage.setItem(INVITE_KEY, '1'); } catch (e) { /* noop */ }
+
+    if (fanfare) {
+      lockedUntil = performance.now() + 3200;
+      showCaption(`${inviteTarget} batidas... o convite apareceu 💌`, true, 3400);
+      burstConfetti(46);
+      playChime();
+    }
+  }
+
+  try {
+    if (localStorage.getItem(INVITE_KEY) === '1') {
+      unlockInvite(false);
+    } else {
+      const guardadas = parseInt(localStorage.getItem(HITS_KEY), 10);
+      if (guardadas > 0) hits = guardadas;
+      if (hits >= inviteTarget) unlockInvite(false);
+    }
+  } catch (e) { /* noop */ }
+
   function animate(el, frames, opts) {
     if (!el || reduced || typeof el.animate !== 'function') return;
     el.animate(frames, opts);
@@ -1993,11 +2047,14 @@ window.CONFIG = {
     if (!opts.demo) {
       hits += 1;
       if (hits === 1) app.classList.add('played');
-      if (hits >= 25) btnLetter.classList.add('glow');
-      if (now > lockedUntil) {
+      try { localStorage.setItem(HITS_KEY, String(hits)); } catch (e) { /* noop */ }
+
+      const unlockedNow = hits >= inviteTarget && !inviteUnlocked;
+      if (now > lockedUntil && !unlockedNow) {
         showCaption(`${hits} ${hits === 1 ? 'batida' : 'batidas'} 🐾`, false, 1300);
         checkMilestone(hits);
       }
+      if (unlockedNow) unlockInvite(true);
     }
   }
 
@@ -2180,6 +2237,7 @@ window.CONFIG = {
     letterModal.classList.add('open');
     letterModal.setAttribute('aria-hidden', 'false');
     letterScroll.scrollTop = 0;
+    btnLetter.classList.remove('glow');
     requestAnimationFrame(updateLetterScroll);
 
     startTyping(text);
