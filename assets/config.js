@@ -13,8 +13,8 @@ window.CONFIG = {
   // Use {nome}, {apelido} e {seuNome} para serem trocados automaticamente.
   // Cada item do array é um parágrafo do recadinho.
   recado: [
-    "Bongo bongo cat - n sei arte a mão, vai isso aqui <3",
-    "Convite — aceitas um vinho, uma encheção de saco e siricutico em vc?.",
+    "Como eu não sei fazer arte a mão... Fica com essa pintura linda da arte moderna de uma beldade pintado de índio <3",
+    "Aceita um vinho, comida boa, uma encheção de saco, dormir de conchinha, risadas e mt carinho com siricutico?",
   ],
 
   // Os detalhes que aparecem no ticket do convite.
@@ -36,7 +36,7 @@ window.CONFIG = {
 
   /* ---------- o segredo 🤫 ---------- */
   // Digite o nome dela no teclado (só as letras) OU toque 7x no coração do rodapé.
-  segredo: "entre todas as constelações, você é a minha favorita. 🌙",
+  segredo: "Nós dois de bucho cheio, um baseado e namorar de ladinho papai :(",
 
   /* ---------- piadas de meio de caminho ---------- */
   marcos: [
